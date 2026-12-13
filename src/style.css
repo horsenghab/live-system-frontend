@@ -1,0 +1,168 @@
+/* ─────────────────────────────────────────────
+   SH Live System — Global Design System
+   Velvet Boutique Editorial Commerce Theme
+   Bilingual Ready (English Primary / Khmer)
+   ───────────────────────────────────────────── */
+
+/* ── Google Fonts ────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ── Design Tokens ───────────────────────────── */
+:root {
+  /* Canvas & Surfaces (Velvet Boutique Warm Linen & Ivory) */
+  --color-bg:            #faf7f2;
+  --color-bg-surface:    #ffffff;
+  --color-bg-elevated:   #f5efe6;
+  --color-bg-subtle:     #fcfbf8;
+
+  /* Typography & Neutral Hierarchy (Deep Espresso & Warm Stone) */
+  --color-text:          #292524;
+  --color-text-muted:    #78716c;
+  --color-text-faint:    #a8a29e;
+
+  /* Primary Brand (Velvet Rose) */
+  --color-primary:       #e11d48;
+  --color-primary-hover: #be123c;
+  --color-primary-lt:    #f43f5e;
+  --color-primary-tint:  #fff1f2;
+  --color-primary-border:#fecdd3;
+
+  /* Boutique Gold Accent */
+  --color-gold:          #b45309;
+  --color-gold-tint:     #fef3c7;
+  --color-gold-border:   #fde68a;
+
+  /* Functional Status Colors */
+  --color-success:       #15803d;
+  --color-success-hover: #166534;
+  --color-success-tint:  #ecfdf5;
+  --color-success-border:#a7f3d0;
+
+  --color-warning:       #b45309;
+  --color-warning-tint:  #fef3c7;
+  --color-warning-border:#fde68a;
+
+  --color-danger:        #be123c;
+  --color-danger-hover:  #9f1239;
+  --color-danger-tint:   #fef2f2;
+  --color-danger-border: #fecaca;
+
+  --color-info:          #7c3aed;
+  --color-info-tint:     #f5f3ff;
+  --color-info-border:   #ddd6fe;
+
+  /* Crisp Warm Borders */
+  --border-subtle:       1px solid #e7e0d6;
+  --border-muted:        1px solid #d6cec2;
+  --border-focus:        1px solid #e11d48;
+
+  /* Smooth Boutique Radius */
+  --radius-sm:           8px;
+  --radius-md:           12px;
+  --radius-lg:           16px;
+  --radius-xl:           22px;
+  --radius-full:         9999px;
+
+  /* Natural Warm Ambient Shadows */
+  --shadow-xs:           0 1px 2px rgba(41, 37, 36, 0.04);
+  --shadow-sm:           0 2px 8px rgba(41, 37, 36, 0.04), 0 1px 2px rgba(41, 37, 36, 0.02);
+  --shadow-md:           0 6px 22px -4px rgba(41, 37, 36, 0.07), 0 2px 6px -1px rgba(41, 37, 36, 0.03);
+  --shadow-lg:           0 14px 34px -6px rgba(41, 37, 36, 0.1), 0 4px 12px -2px rgba(41, 37, 36, 0.04);
+
+  /* Fonts */
+  --font-sans:           'Plus Jakarta Sans', 'Kantumruy Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial:      'Playfair Display', 'Kantumruy Pro', Georgia, serif;
+
+  /* Transitions */
+  --transition-fast:     0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base:     0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:     0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset ───────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base ────────────────────────────────────── */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+html[data-locale="km"] body {
+  line-height: 1.7;
+}
+
+/* ── Typography ──────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.015em;
+}
+
+html[data-locale="km"] h1,
+html[data-locale="km"] h2,
+html[data-locale="km"] h3 {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+p {
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6cec2;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+/* ── Focus ───────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
